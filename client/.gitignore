@@ -1,0 +1,12 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment Variables (Keep your secrets safe!)
+.env
+server/.env
+client/.env
+
+# Build outputs
+client/dist/
