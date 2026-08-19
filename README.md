@@ -77,9 +77,4 @@ cd client
 npm run dev
 ```
 
----
 
-## Default Administrator Credentials
-After running the seeder, the default admin is:
-* **Email:** `admin@codex.org`
-* **Password:** `admin123`
