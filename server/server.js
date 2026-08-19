@@ -1,15 +1,9 @@
-// // 🚨 FORCE NODE.JS TO USE GOOGLE DNS (Bypasses ISP Blocks)
-// const dns = require('dns');
-// dns.setServers(['8.8.8.8', '8.8.4.4']);
-
-// console.log("1. Starting server.js with Custom DNS Override...");
-
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 require('dotenv').config();
 
-// IMPORT YOUR NEW AUTH ROUTES HERE 👇
+// Route Imports
 const authRoutes = require('./routes/auth');
 const bookRoutes = require('./routes/Books');
 const transactionRoutes = require('./routes/transactions');
@@ -18,21 +12,45 @@ const acquisitionRoutes = require('./routes/acquisitions');
 const memberRoutes = require('./routes/members');
 const reportingRoutes = require('./routes/reporting');
 
-console.log("2. Packages loaded successfully.");
-console.log("3. Checking Database Link:", process.env.MONGO_URI ? "Found Link!" : "MISSING LINK!");
-
 const app = express();
+
+// Global Middleware
 app.use(cors());
-app.use(express.json()); // Allows the server to read the JSON from Thunder Client
+app.use(express.json());
 
-console.log("4. Attempting to connect to MongoDB Atlas...");
+// Cached Database Connection for Serverless Functions
+let cachedConnection = null;
 
-// Connect to MongoDB
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => console.log('5. SUCCESS: Connected to MongoDB!'))
-  .catch((error) => console.error('5. ERROR: MongoDB connection failed:', error.message));
+const connectDB = async () => {
+  if (cachedConnection && mongoose.connection.readyState === 1) {
+    return cachedConnection;
+  }
 
-// CONNECT THE AUTH ROUTES TO THE APP HERE 👇
+  if (!process.env.MONGO_URI) {
+    throw new Error('MONGO_URI is not defined in environment variables');
+  }
+
+  cachedConnection = await mongoose.connect(process.env.MONGO_URI, {
+    bufferCommands: false, // Prevents queries from hanging indefinitely if connection drops
+    serverSelectionTimeoutMS: 5000, // Timeout after 5s instead of hanging
+  });
+
+  console.log('SUCCESS: Connected to MongoDB Atlas');
+  return cachedConnection;
+};
+
+// Database Connection Middleware (Ensures DB is ready before every route)
+app.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error('Database connection error:', error.message);
+    res.status(500).json({ error: 'Database connection failed' });
+  }
+});
+
+// Route Handlers
 app.use('/api/auth', authRoutes);
 app.use('/api/books', bookRoutes);
 app.use('/api/transactions', transactionRoutes);
@@ -41,14 +59,10 @@ app.use('/api/acquisitions', acquisitionRoutes);
 app.use('/api/members', memberRoutes);
 app.use('/api/reporting', reportingRoutes);
 
-// Test Route
+// Health Check / Test Route
 app.get('/', (req, res) => {
   res.send('Library API is working!');
 });
 
-// Start the server
-// const PORT = process.env.PORT || 5000;
-// app.listen(PORT, () => {
-//   console.log(`6. SUCCESS: Server is running on http://localhost:${PORT}`);
-// });
+// Export app for Vercel Serverless Functions
 module.exports = app;
