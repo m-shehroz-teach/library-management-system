@@ -1,7 +1,17 @@
 const express = require('express');
 const Transaction = require('../models/Transaction');
 const Book = require('../models/Book');
+const Pusher = require('pusher');
 const router = express.Router();
+
+// Initialize Pusher
+const pusher = new Pusher({
+  appId: "2187322",
+  key: "dd1292b7e5583d2e49f",
+  secret: "c4932d83ffcab0e79773",
+  cluster: "us3",
+  useTLS: true
+});
 
 // GET ALL TRANSACTIONS
 router.get('/', async (req, res) => {
@@ -42,6 +52,13 @@ router.post('/borrow', async (req, res) => {
     book.availableCopies -= 1;
     await book.save();
 
+    // Trigger Pusher real-time event
+    pusher.trigger('library-channel', 'transaction-update', {
+      type: 'borrow',
+      bookId,
+      userId
+    });
+
     res.status(201).json({ message: 'Book borrowed successfully!', transaction: newTransaction });
   } catch (error) {
     res.status(500).json({ message: 'Server error', error: error.message });
@@ -67,6 +84,12 @@ router.post('/return/:id', async (req, res) => {
     const book = await Book.findById(transaction.book);
     book.availableCopies += 1;
     await book.save();
+
+    // Trigger Pusher real-time event
+    pusher.trigger('library-channel', 'transaction-update', {
+      type: 'return',
+      transactionId: req.params.id
+    });
 
     res.status(200).json({ message: 'Book returned successfully!' });
   } catch (error) {

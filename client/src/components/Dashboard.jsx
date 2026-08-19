@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import Pusher from 'pusher-js';
 
 function MetricCard({ title, value, isAlert }) {
   return (
@@ -107,6 +108,22 @@ export default function Dashboard() {
 
   useEffect(() => {
     fetchDashboardData();
+
+    // Initialize Pusher Client
+    const pusherClient = new Pusher('dd1292b7e5583d2e49f', {
+      cluster: 'us3'
+    });
+
+    const channel = pusherClient.subscribe('library-channel');
+    channel.bind('transaction-update', (data) => {
+      console.log('Real-time transaction event received:', data);
+      fetchDashboardData();
+    });
+
+    return () => {
+      channel.unbind_all();
+      channel.unsubscribe();
+    };
   }, []);
 
   const handleFileChange = (e) => {
