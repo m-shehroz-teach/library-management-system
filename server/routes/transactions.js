@@ -6,10 +6,10 @@ const router = express.Router();
 
 // Initialize Pusher
 const pusher = new Pusher({
-  appId: "2187322",
-  key: "dd1292b7e5583d2e49f",
-  secret: "c4932d83ffcab0e79773",
-  cluster: "us3",
+  appId: process.env.PUSHER_APP_ID,
+  key: process.env.PUSHER_KEY,
+  secret: process.env.PUSHER_SECRET,
+  cluster: process.env.PUSHER_CLUSTER,
   useTLS: true
 });
 

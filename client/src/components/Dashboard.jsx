@@ -110,8 +110,8 @@ export default function Dashboard() {
     fetchDashboardData();
 
     // Initialize Pusher Client
-    const pusherClient = new Pusher('dd1292b7e5583d2e49f', {
-      cluster: 'us3'
+    const pusherClient = new Pusher(import.meta.env.VITE_PUSHER_KEY, {
+      cluster: import.meta.env.VITE_PUSHER_CLUSTER
     });
 
     const channel = pusherClient.subscribe('library-channel');
