@@ -66,3 +66,10 @@ app.get('/', (req, res) => {
 
 // Export app for Vercel Serverless Functions
 module.exports = app;
+
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`SUCCESS: Server is running on http://localhost:${PORT}`);
+  });
+}
