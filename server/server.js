@@ -1,8 +1,8 @@
-// 🚨 FORCE NODE.JS TO USE GOOGLE DNS (Bypasses ISP Blocks)
-const dns = require('dns');
-dns.setServers(['8.8.8.8', '8.8.4.4']);
+// // 🚨 FORCE NODE.JS TO USE GOOGLE DNS (Bypasses ISP Blocks)
+// const dns = require('dns');
+// dns.setServers(['8.8.8.8', '8.8.4.4']);
 
-console.log("1. Starting server.js with Custom DNS Override...");
+// console.log("1. Starting server.js with Custom DNS Override...");
 
 const express = require('express');
 const mongoose = require('mongoose');
