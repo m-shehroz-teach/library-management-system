@@ -2,6 +2,7 @@
 
 Codex Archives is a premium, real-time library management system designed for researchers, fellows, and library administrators. It provides robust book cataloging, transaction management, real-time circulation notifications, and printable administrative reports.
 
+![Codex Library Management Gate](client/public/Library.png)
 ## Key Features
 * **Real-time Live Updates:** Powered by Pusher, transaction metrics (Active Loans, Registered Members, Overdues) and the recent activity feed refresh instantly across dashboards without manual reloads.
 * **Premium Editorial UI:** Paired with an elegant warm alabaster paper theme, using high-readability *Plus Jakarta Sans* and *Cormorant Garamond* typography.
