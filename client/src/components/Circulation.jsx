@@ -19,21 +19,21 @@ export default function Circulation() {
       setLoading(true);
       
       // Fetch loans
-      const loansRes = await fetch('http://localhost:5000/api/transactions');
+      const loansRes = await fetch(`${import.meta.env.VITE_API_URL}/transactions`);
       if (loansRes.ok) {
         const data = await loansRes.json();
         setLoans(data);
       }
 
       // Fetch members for selection
-      const membersRes = await fetch('http://localhost:5000/api/members');
+      const membersRes = await fetch(`${import.meta.env.VITE_API_URL}/members`);
       if (membersRes.ok) {
         const data = await membersRes.json();
         setMembers(data);
       }
 
       // Fetch books for selection
-      const booksRes = await fetch('http://localhost:5000/api/books');
+      const booksRes = await fetch(`${import.meta.env.VITE_API_URL}/books`);
       if (booksRes.ok) {
         const data = await booksRes.json();
         setBooks(data.filter(b => b.availableCopies > 0)); // only show available books
@@ -51,7 +51,7 @@ export default function Circulation() {
 
   const handleReturn = async (id) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/transactions/return/${id}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/transactions/return/${id}`, {
         method: 'POST'
       });
       if (res.ok) {
@@ -75,7 +75,7 @@ export default function Circulation() {
     dueDate.setDate(dueDate.getDate() + (parseInt(newLoan.dueWeeks) * 7));
 
     try {
-      const res = await fetch('http://localhost:5000/api/transactions/borrow', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/transactions/borrow`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

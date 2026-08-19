@@ -40,7 +40,7 @@ export default function Collections() {
   const fetchCollections = async () => {
     try {
       setLoading(true);
-      const res = await fetch('http://localhost:5000/api/collections');
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/collections`);
       if (res.ok) {
         const data = await res.json();
         setCollections(data);
@@ -64,7 +64,7 @@ export default function Collections() {
     }
 
     try {
-      const res = await fetch('http://localhost:5000/api/collections', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/collections`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData)
@@ -86,7 +86,7 @@ export default function Collections() {
   const handleDelete = async (id) => {
     if (!confirm('Are you sure you want to delete this collection?')) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/collections/${id}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/collections/${id}`, {
         method: 'DELETE'
       });
       if (res.ok) {

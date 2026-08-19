@@ -75,14 +75,14 @@ export default function Dashboard() {
     try {
       setLoading(true);
       // Fetch Books
-      const booksRes = await fetch('http://localhost:5000/api/books');
+      const booksRes = await fetch(`${import.meta.env.VITE_API_URL}/books`);
       if (booksRes.ok) {
         const booksData = await booksRes.json();
         setBooks(booksData);
       }
 
       // Fetch Stats
-      const statsRes = await fetch('http://localhost:5000/api/reporting/stats');
+      const statsRes = await fetch(`${import.meta.env.VITE_API_URL}/reporting/stats`);
       if (statsRes.ok) {
         const stats = await statsRes.json();
         setMetrics({
@@ -94,7 +94,7 @@ export default function Dashboard() {
       }
 
       // Fetch Recent Activity (Transactions)
-      const transRes = await fetch('http://localhost:5000/api/transactions');
+      const transRes = await fetch(`${import.meta.env.VITE_API_URL}/transactions`);
       if (transRes.ok) {
         const transData = await transRes.json();
         setActivities(transData.slice(0, 5));
@@ -153,7 +153,7 @@ export default function Dashboard() {
         sendData.append('image', imageFile);
       }
 
-      const res = await fetch('http://localhost:5000/api/books', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/books`, {
         method: 'POST',
         body: sendData
       });

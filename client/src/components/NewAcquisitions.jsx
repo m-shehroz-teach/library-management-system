@@ -52,7 +52,7 @@ export default function NewAcquisitions() {
   const fetchAcquisitions = async () => {
     try {
       setLoading(true);
-      const res = await fetch('http://localhost:5000/api/acquisitions');
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/acquisitions`);
       if (res.ok) {
         const data = await res.json();
         setAcquisitions(data);
@@ -95,7 +95,7 @@ export default function NewAcquisitions() {
         sendData.append('image', imageFile);
       }
 
-      const res = await fetch('http://localhost:5000/api/acquisitions', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/acquisitions`, {
         method: 'POST',
         body: sendData
       });
@@ -120,7 +120,7 @@ export default function NewAcquisitions() {
   const handleDelete = async (id) => {
     if (!confirm('Are you sure you want to remove this acquisition?')) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/acquisitions/${id}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/acquisitions/${id}`, {
         method: 'DELETE'
       });
       if (res.ok) {

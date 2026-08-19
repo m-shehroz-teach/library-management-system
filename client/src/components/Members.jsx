@@ -50,8 +50,8 @@ export default function Members() {
       setLoading(true);
       // Admin fetches all system users, others fetch approved members
       const url = isAdminViewer 
-        ? 'http://localhost:5000/api/auth/users' 
-        : 'http://localhost:5000/api/members';
+        ? `${import.meta.env.VITE_API_URL}/auth/users` 
+        : `${import.meta.env.VITE_API_URL}/members`;
       const res = await fetch(url);
       if (res.ok) {
         const data = await res.json();
@@ -77,7 +77,7 @@ export default function Members() {
 
     try {
       // Members added manually by admin/librarian are auto-approved
-      const res = await fetch('http://localhost:5000/api/members', {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/members`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...formData, isApproved: true })
@@ -85,7 +85,7 @@ export default function Members() {
       const result = await res.json();
       if (res.ok) {
         // Automatically approve user registered directly inside management panel
-        const approveRes = await fetch(`http://localhost:5000/api/auth/users/approve/${result.member._id}`, {
+        const approveRes = await fetch(`${import.meta.env.VITE_API_URL}/auth/users/approve/${result.member._id}`, {
           method: 'PUT'
         });
         const approvedData = await approveRes.json();
@@ -104,7 +104,7 @@ export default function Members() {
 
   const handleApprove = async (id) => {
     try {
-      const res = await fetch(`http://localhost:5000/api/auth/users/approve/${id}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/users/approve/${id}`, {
         method: 'PUT'
       });
       if (res.ok) {
@@ -118,7 +118,7 @@ export default function Members() {
   const handleDelete = async (id) => {
     if (!confirm('Are you sure you want to delete this user?')) return;
     try {
-      const res = await fetch(`http://localhost:5000/api/auth/users/${id}`, {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/users/${id}`, {
         method: 'DELETE'
       });
       if (res.ok) {
